@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notre Mariage - Gestion des Tâches</title>
+    <!-- Importation d'une jolie police Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <!-- Lien vers notre fichier de style -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Préparatifs de Mariage</h1>
+            <p class="subtitle">Organisons le plus beau jour de notre vie</p>
+        </header>
+
+        <main>
+            <!-- Formulaire d'ajout de tâche -->
+            <section class="add-task-section card">
+                <h2>Nouvelle tâche</h2>
+                <form id="task-form">
+                    <div class="input-group">
+                        <input type="text" id="task-title" placeholder="Que devons-nous faire ?" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="task-priority">Priorité</label>
+                            <select id="task-priority">
+                                <option value="normal">Normale</option>
+                                <option value="high">Haute (Pivoine)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="task-deadline">Date limite</label>
+                            <input type="date" id="task-deadline">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="task-dependency">Dépend de (facultatif)</label>
+                        <select id="task-dependency">
+                            <option value="">Aucune dépendance</option>
+                            <!-- Les options seront ajoutées par JavaScript -->
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Ajouter la tâche</button>
+                </form>
+            </section>
+
+            <!-- Liste des tâches en cours -->
+            <section class="task-list-section">
+                <h2>À faire (<span id="pending-count">0</span>)</h2>
+                <ul id="pending-tasks" class="task-list">
+                    <!-- Les tâches seront ajoutées ici par JavaScript -->
+                </ul>
+            </section>
+
+            <!-- Liste des tâches terminées -->
+            <section class="task-list-section completed-section">
+                <h2>Terminées (<span id="completed-count">0</span>)</h2>
+                <ul id="completed-tasks" class="task-list">
+                    <!-- Les tâches terminées seront ajoutées ici -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <!-- Lien vers notre fichier logique -->
+    <script src="script.js"></script>
+</body>
+</html>

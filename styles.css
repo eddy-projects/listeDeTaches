@@ -1,0 +1,308 @@
+/* Variables de couleurs - Thème Mer, Bois, Sable, Eucalyptus, Pivoine */
+:root {
+    --color-sand-bg: #F9F6F0; /* Sable très clair pour le fond */
+    --color-sand-dark: #EADBC8;
+    --color-sea-blue: #7CA9A2; /* Bleu/vert mer doux */
+    --color-sea-light: #C2D5D0;
+    --color-wood: #8B5A2B; /* Marron bois élégant */
+    --color-wood-dark: #5C3A18;
+    --color-eucalyptus: #9BB59D; /* Vert eucalyptus */
+    --color-peony: #F2C4D3; /* Rose pivoine doux */
+    --color-peony-dark: #E09CB4;
+    --color-text-main: #4A4A4A;
+    --color-text-light: #7A7A7A;
+    --color-white: #FFFFFF;
+    
+    --shadow-soft: 0 8px 30px rgba(124, 169, 162, 0.15);
+    --border-radius: 16px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--color-sand-bg);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background-image: radial-gradient(circle at 100% 0%, var(--color-peony) 0%, transparent 20%),
+                      radial-gradient(circle at 0% 100%, var(--color-sea-light) 0%, transparent 20%);
+    background-attachment: fixed;
+}
+
+.app-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Header */
+.app-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.app-header h1 {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-wood-dark);
+    font-size: 3rem;
+    font-style: italic;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--color-sea-blue);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+/* Cards */
+.card {
+    background: var(--color-white);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 2rem;
+    border: 1px solid rgba(234, 219, 200, 0.5);
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-wood);
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Formulaire */
+.input-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+label {
+    font-size: 0.9rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+input[type="text"], input[type="date"], select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--color-sand-dark);
+    border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    color: var(--color-text-main);
+    transition: var(--transition);
+    background-color: var(--color-white);
+    outline: none;
+}
+
+input[type="text"]:focus, input[type="date"]:focus, select:focus {
+    border-color: var(--color-sea-blue);
+    box-shadow: 0 0 0 3px rgba(124, 169, 162, 0.2);
+}
+
+.btn-submit {
+    background-color: var(--color-sea-blue);
+    color: var(--color-white);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: var(--transition);
+    font-family: 'Outfit', sans-serif;
+}
+
+.btn-submit:hover {
+    background-color: var(--color-eucalyptus);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(155, 181, 157, 0.4);
+}
+
+/* Listes de tâches */
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    background: var(--color-white);
+    border-radius: 12px;
+    padding: 1.2rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border-left: 5px solid var(--color-sea-light);
+    transition: var(--transition);
+    animation: slideIn 0.3s ease-out;
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+
+.task-item.priority-high {
+    border-left-color: var(--color-peony);
+}
+
+.task-item.completed {
+    opacity: 0.6;
+    background-color: var(--color-sand-bg);
+    border-left-color: var(--color-eucalyptus);
+}
+
+.task-item.completed .task-title {
+    text-decoration: line-through;
+    color: var(--color-text-light);
+}
+
+.task-item.locked {
+    opacity: 0.5;
+    background-color: #f5f5f5;
+    border-left-color: #ccc;
+    pointer-events: none; /* Empêche l'interaction si bloquée par une dépendance */
+}
+
+/* Custom Checkbox */
+.task-checkbox {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--color-sea-blue);
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+    flex-shrink: 0;
+}
+
+.task-checkbox:checked {
+    background-color: var(--color-eucalyptus);
+    border-color: var(--color-eucalyptus);
+}
+
+.task-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 14px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.task-item.locked .task-checkbox {
+    border-color: #ccc;
+    cursor: not-allowed;
+}
+
+/* Contenu de la tâche */
+.task-content {
+    flex-grow: 1;
+}
+
+.task-title {
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 0.8rem;
+    color: var(--color-text-light);
+}
+
+.task-badge {
+    padding: 3px 8px;
+    border-radius: 12px;
+    background: var(--color-sand-dark);
+    color: var(--color-wood-dark);
+    font-weight: 600;
+}
+
+.badge-high {
+    background: var(--color-peony);
+    color: white;
+}
+
+.badge-deadline {
+    background: rgba(124, 169, 162, 0.2);
+    color: var(--color-sea-blue);
+}
+
+.badge-dependency {
+    background: rgba(139, 90, 43, 0.1);
+    color: var(--color-wood);
+}
+
+/* Bouton Supprimer */
+.btn-delete {
+    background: transparent;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 5px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.task-item:hover .btn-delete {
+    opacity: 1;
+}
+
+.btn-delete:hover {
+    transform: scale(1.2);
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .app-header h1 {
+        font-size: 2.2rem;
+    }
+}
