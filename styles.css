@@ -296,6 +296,122 @@ input[type="text"]:focus, input[type="date"]:focus, select:focus {
     }
 }
 
+/* Barre d'onglets */
+.tabs-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: thin;
+}
+
+.tabs-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+.tabs-container::-webkit-scrollbar-thumb {
+    background-color: var(--color-sand-dark);
+    border-radius: 4px;
+}
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background-color: var(--color-white);
+    border: 2px solid var(--color-sand-dark);
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.tab:hover {
+    border-color: var(--color-sea-blue);
+    background-color: rgba(124, 169, 162, 0.05);
+}
+
+.tab.active {
+    background-color: var(--color-sea-blue);
+    color: var(--color-white);
+    border-color: var(--color-sea-blue);
+    box-shadow: 0 4px 10px rgba(124, 169, 162, 0.3);
+}
+
+.tab-rename-btn, .tab-close-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.tab-rename-btn {
+    color: var(--color-text-light);
+}
+
+.tab.active .tab-rename-btn {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.tab-rename-btn:hover {
+    background-color: rgba(0,0,0,0.1);
+    color: var(--color-text-main);
+}
+
+.tab.active .tab-rename-btn:hover {
+    color: var(--color-white);
+}
+
+.tab-close-btn {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+.tab.active .tab-close-btn {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.tab-close-btn:hover {
+    background-color: rgba(255, 107, 107, 0.2);
+}
+
+.tab.active .tab-close-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-add-list {
+    background-color: var(--color-white);
+    border: 2px dashed var(--color-sea-blue);
+    color: var(--color-sea-blue);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.btn-add-list:hover {
+    background-color: var(--color-sea-blue);
+    color: var(--color-white);
+    border-style: solid;
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     .form-row {

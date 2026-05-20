@@ -2,6 +2,8 @@
 
 // 1. Initialisation des variables
 let tasks = [];
+let lists = [];
+let currentListId = null;
 
 // Éléments du DOM (notre interface HTML)
 const taskForm = document.getElementById('task-form');
@@ -10,51 +12,179 @@ const completedTasksList = document.getElementById('completed-tasks');
 const dependencySelect = document.getElementById('task-dependency');
 const pendingCount = document.getElementById('pending-count');
 const completedCount = document.getElementById('completed-count');
+const tabsContainer = document.getElementById('tabs-container');
 
 // 2. Chargement des données au démarrage
 function init() {
-    // Essayer de récupérer les tâches depuis le LocalStorage (mémoire du navigateur)
+    const storedLists = localStorage.getItem('weddingLists');
+    const storedCurrentListId = localStorage.getItem('weddingCurrentListId');
     const storedTasks = localStorage.getItem('weddingTasks');
-    if (storedTasks) {
-        tasks = JSON.parse(storedTasks);
+    
+    // Charger les listes
+    if (storedLists) {
+        lists = JSON.parse(storedLists);
     } else {
-        // Tâches d'exemple pour commencer si c'est vide
-        tasks = [
-            { id: 1, title: "Définir la date du mariage", priority: "high", deadline: "", completed: true, dependsOn: "" },
-            { id: 2, title: "Réserver le lieu", priority: "high", deadline: "", completed: false, dependsOn: 1 },
-            { id: 3, title: "Choisir le traiteur", priority: "normal", deadline: "", completed: false, dependsOn: 2 }
+        lists = [
+            { id: 1, name: "Général" }
         ];
     }
     
+    // Charger l'ID de la liste active
+    if (storedCurrentListId) {
+        currentListId = parseInt(storedCurrentListId);
+    } else {
+        currentListId = lists[0].id;
+    }
+
+    // Charger les tâches
+    if (storedTasks) {
+        tasks = JSON.parse(storedTasks);
+        
+        // Migration : assigner un listId par défaut aux tâches orphelines
+        let migrated = false;
+        tasks.forEach(t => {
+            if (!t.hasOwnProperty('listId')) {
+                t.listId = lists[0].id;
+                migrated = true;
+            }
+        });
+        if (migrated) {
+            saveTasks();
+        }
+    } else {
+        // Tâches d'exemple pour commencer si c'est vide
+        tasks = [
+            { id: 1, listId: 1, title: "Définir la date du mariage", priority: "high", deadline: "", completed: true, dependsOn: "" },
+            { id: 2, listId: 1, title: "Réserver le lieu", priority: "high", deadline: "", completed: false, dependsOn: 1 },
+            { id: 3, listId: 1, title: "Choisir le traiteur", priority: "normal", deadline: "", completed: false, dependsOn: 2 }
+        ];
+        saveTasks();
+    }
+    
+    renderTabs();
     renderTasks();
 }
 
 // 3. Sauvegarder les données
 function saveTasks() {
     localStorage.setItem('weddingTasks', JSON.stringify(tasks));
+    localStorage.setItem('weddingLists', JSON.stringify(lists));
+    localStorage.setItem('weddingCurrentListId', currentListId.toString());
+}
+
+// Render Tabs
+function renderTabs() {
+    tabsContainer.innerHTML = '';
+    
+    lists.forEach(list => {
+        const tabEl = document.createElement('div');
+        tabEl.className = `tab ${list.id === currentListId ? 'active' : ''}`;
+        
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'tab-name';
+        nameSpan.textContent = list.name;
+        tabEl.appendChild(nameSpan);
+        
+        tabEl.addEventListener('click', (e) => {
+            if (e.target.classList.contains('tab-close-btn') || e.target.classList.contains('tab-rename-btn')) {
+                return;
+            }
+            currentListId = list.id;
+            saveTasks();
+            renderTabs();
+            renderTasks();
+        });
+        
+        const renameBtn = document.createElement('button');
+        renameBtn.className = 'tab-rename-btn';
+        renameBtn.innerHTML = '✏️';
+        renameBtn.title = 'Renommer';
+        renameBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const newName = prompt("Nouveau nom de la liste :", list.name);
+            if (newName && newName.trim()) {
+                list.name = newName.trim();
+                saveTasks();
+                renderTabs();
+                renderTasks();
+            }
+        });
+        tabEl.appendChild(renameBtn);
+        
+        if (lists.length > 1) {
+            const closeBtn = document.createElement('button');
+            closeBtn.className = 'tab-close-btn';
+            closeBtn.innerHTML = '×';
+            closeBtn.title = 'Supprimer';
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const listTasksCount = tasks.filter(t => t.listId === list.id).length;
+                let confirmMsg = `Supprimer la liste "${list.name}" ?`;
+                if (listTasksCount > 0) {
+                    confirmMsg += ` Elle contient ${listTasksCount} tâche(s) qui seront également perdues.`;
+                }
+                
+                if (confirm(confirmMsg)) {
+                    // Supprimer tâches de cette liste
+                    tasks = tasks.filter(t => t.listId !== list.id);
+                    // Supprimer la liste
+                    lists = lists.filter(l => l.id !== list.id);
+                    
+                    if (currentListId === list.id) {
+                        currentListId = lists[0].id;
+                    }
+                    
+                    saveTasks();
+                    renderTabs();
+                    renderTasks();
+                }
+            });
+            tabEl.appendChild(closeBtn);
+        }
+        
+        tabsContainer.appendChild(tabEl);
+    });
+    
+    const addListBtn = document.createElement('button');
+    addListBtn.className = 'btn-add-list';
+    addListBtn.innerHTML = '+ Nouvelle liste';
+    addListBtn.addEventListener('click', () => {
+        const name = prompt("Nom de la nouvelle liste :");
+        if (name && name.trim()) {
+            const newListId = Date.now();
+            lists.push({
+                id: newListId,
+                name: name.trim()
+            });
+            currentListId = newListId;
+            saveTasks();
+            renderTabs();
+            renderTasks();
+        }
+    });
+    tabsContainer.appendChild(addListBtn);
 }
 
 // 4. Mettre à jour l'affichage
 function renderTasks() {
-    // Vider les listes actuelles
     pendingTasksList.innerHTML = '';
     completedTasksList.innerHTML = '';
-    
-    // Vider et remplir le sélecteur de dépendances
     dependencySelect.innerHTML = '<option value="">Aucune dépendance</option>';
     
     let pCount = 0;
     let cCount = 0;
 
-    tasks.forEach(task => {
-        // Ajouter la tâche au menu déroulant des dépendances
-        // (on ne peut dépendre que d'une tâche non terminée pour la logique de base)
-        const option = document.createElement('option');
-        option.value = task.id;
-        option.textContent = task.title;
-        dependencySelect.appendChild(option);
+    const currentTasks = tasks.filter(task => task.listId === currentListId);
 
-        // Créer l'élément HTML de la tâche
+    currentTasks.forEach(task => {
+        // On ne propose en dépendance que les tâches de la liste courante non complétées
+        if (!task.completed) {
+            const option = document.createElement('option');
+            option.value = task.id;
+            option.textContent = task.title;
+            dependencySelect.appendChild(option);
+        }
+
         const taskEl = createTaskElement(task);
 
         if (task.completed) {
@@ -66,11 +196,9 @@ function renderTasks() {
         }
     });
 
-    // Mettre à jour les compteurs
     pendingCount.textContent = pCount;
     completedCount.textContent = cCount;
     
-    // Sauvegarder après chaque modification d'affichage
     saveTasks();
 }
 
@@ -138,6 +266,7 @@ taskForm.addEventListener('submit', function(e) {
 
     const newTask = {
         id: Date.now(), // Génère un ID unique basé sur le temps
+        listId: currentListId, // Assigne à la liste active
         title: titleInput,
         completed: false,
         priority: priorityInput,
